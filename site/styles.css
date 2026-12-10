@@ -1,16 +1,35 @@
 @font-face {
     font-family: socials;
     src: url(images/icons.woff);
+    font-display: swap;
 }
 
-html, body{
+html {
+    color-scheme: light dark;
+}
+
+html, body {
     margin: 0;
     font-family: 'Open Sans', sans-serif;
-    color: #555;
+    background: light-dark(#ffffff, #101b26);
+    color: light-dark(#555, #c8d2dc);
+}
+html[data-theme="light"] {
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 a, h1, h2 {
-    color: #000;
+    color: light-dark(#000, #f1f5f9);
 }
 
 h1, h2 {
@@ -19,40 +38,67 @@ h1, h2 {
     padding: 0;
 }
 
-table {
-    margin-inline: auto;
+a:focus-visible {
+    outline: 2px solid light-dark(#003566, #79b4e6);
+    outline-offset: 2px;
 }
-
-td {
-    padding: 0 10px 0 0;
-    vertical-align: top;
+::selection {
+    background: light-dark(#003566, #79b4e6);
+    color: light-dark(#ffffff, #101b26);
 }
 
 .container {
-    /* background-color: #eee; */
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
     margin: 0 auto;
     max-width: 768px;
-    min-height: calc(100vh - 130px);
-    min-width: 400px;
-    position: relative;
+    width: 100%;
 }
 
 .content {
+    flex: 1 0 auto;
     font-size: 20px;
-    margin-left: 10px;
-    margin-right: 10px;
-    padding: 0 0 160px 0;
+    margin: 0 10px;
 }
 
 .content h2 {
     font-size: 30px;
-    padding: 30px 0 10px 0;
+    padding: 30px 0 10px;
+}
+
+.content p {
+    margin: 20px 0;
 }
 
 .header {
     background-color: #003566;
-    padding: 30px;
+    padding: 24px 30px;
     text-align: center;
+}
+
+.header-inner {
+    align-items: center;
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 768px;
+    min-height: 76px;
+}
+.headshot {
+    border-radius: 50%;
+    flex: 0 0 auto;
+    height: 76px;
+    object-fit: cover;
+    object-position: 55% 40%;
+    transition: width 0.25s, height 0.25s;
+    width: 76px;
+}
+
+.headshot:hover {
+    height: 112px;
+    width: 112px;
 }
 
 .header h1 {
@@ -60,33 +106,54 @@ td {
     font-size: 50px;
 }
 
-.header a {
-    text-decoration: none;
-}
-
-.footer {
-    bottom: 0;
-    left: 0;
-    padding: 60px 0;
-    position: absolute;
-    right: 0;
-    text-align: center;
-}
-
+.header a,
 .footer a {
     text-decoration: none;
 }
 
+.footer {
+    padding: 60px 0;
+    text-align: center;
+}
+
 .icon {
-    color: #ccc;
+    color: light-dark(#ccc, #93a1af);
     font-family: socials;
     font-size: 45px;
     font-style: normal;
     margin: 20px;
 }
 
+.jobs {
+    list-style: none;
+    margin: 20px auto 0;
+    max-width: 720px;
+    padding: 0;
+}
+
+.jobs li {
+    align-items: flex-start;
+    display: flex;
+    font-size: 18px;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.jobs img {
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px light-dark(transparent, rgba(255, 255, 255, 0.18));
+}
+
+.tile-mk {
+    background-color: #CE6854;
+}
+
+.tile-kitcheck {
+    background-color: #0368B0;
+}
+
 .dogs {
-    margin: 0px auto;
+    margin: 20px auto 0;
     max-width: 550px;
 }
 
@@ -94,18 +161,37 @@ td {
     width: 100%;
 }
 
-.footer a:hover > .twitter {
-    color: rgb(0, 172, 237);
+.dogs > img + img {
+    margin-top: 20px;
+}
+
+.footer a:hover > .instagram,
+.footer a:hover > .github {
+    color: light-dark(#000, #f1f5f9);
 }
 
 .footer a:hover > .linkedin {
-    color: rgb(0, 123, 182);
+    color: light-dark(rgb(0, 123, 182), #4da3ff);
 }
 
-.footer a:hover > .github {
-    color: #000;
+@media (max-width: 640px) {
+    .header {
+        padding: 16px 20px;
+    }
+    .header-inner {
+        gap: 12px;
+        min-height: 56px;
+    }
+    .header h1 {
+        font-size: 40px;
+    }
+    .headshot {
+        height: 56px;
+        width: 56px;
+    }
 }
-
-.footer a:hover > .instagram {
-    color: #000;
+@media (prefers-reduced-motion: reduce) {
+    .headshot {
+        transition: none;
+    }
 }

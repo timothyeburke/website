@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light / Dark compare</title>
+<style>
+html, body { margin: 0; height: 100%; }
+body { font-family: system-ui, sans-serif; background: #20242a; }
+.panes { display: flex; height: 100%; }
+.pane { flex: 1 1 50%; display: flex; flex-direction: column; min-width: 0; }
+.pane h1 { margin: 0; padding: 8px 14px; font-size: 13px; font-weight: 600; background: #e8eef4; color: #003566; }
+.pane.dark h1 { background: #101b26; color: #c8d2dc; }
+iframe { flex: 1 1 auto; border: 0; width: 100%; }
+.pane iframe { background: #ffffff; }
+.pane.dark iframe { background: #101b26; }
+</style>
+</head>
+<body>
+<div class="panes">
+<div class="pane"><h1>Light (prefers-color-scheme: light)</h1><iframe src="/?theme=light" title="Light mode preview"></iframe></div>
+<div class="pane dark"><h1>Dark (prefers-color-scheme: dark)</h1><iframe src="/?theme=dark" title="Dark mode preview"></iframe></div>
+</div>
+<script>
+(function () {
+  var panes = document.querySelectorAll('iframe');
+  var a = panes[0], b = panes[1];
+  function ratio(win) {
+    var d = win.document.documentElement;
+    var max = d.scrollHeight - d.clientHeight;
+    return max > 0 ? win.scrollY / max : 0;
+  }
+  function sync(src, dst) {
+    var dmax = dst.contentDocument.documentElement.scrollHeight - dst.contentWindow.innerHeight;
+    var target = Math.round(ratio(src.contentWindow) * dmax);
+    if (Math.abs(dst.contentWindow.scrollY - target) > 1) {
+      dst.contentWindow.scrollTo(0, target);
+    }
+  }
+  function pair(s, d) {
+    s.contentWindow.addEventListener('scroll', function () { sync(s, d); });
+  }
+  pair(a, b);
+  pair(b, a);
+  // Mirror the headshot hover into the other pane by copying the site's own
+  // :hover rule, so the grown size lives in exactly one place (styles.css).
+  function mirrorCss(doc) {
+    for (var i = 0; i < doc.styleSheets.length; i++) {
+      var rules;
+      try { rules = doc.styleSheets[i].cssRules; } catch (e) { continue; }
+      for (var j = 0; j < rules.length; j++) {
+        if (rules[j].selectorText === '.headshot:hover') {
+          return '.headshot.headshot-mirror {' + rules[j].style.cssText + '}';
+        }
+      }
+    }
+    return '';
+  }
+  function setMirror(src, on) {
+    var other = src === a ? b : a;
+    var el = other.contentDocument.querySelector('.headshot');
+    if (el) el.classList.toggle('headshot-mirror', on);
+  }
+  function wire(iframe) {
+    var doc = iframe.contentDocument;
+    var head = doc && doc.querySelector('.headshot');
+    if (!head || head.getAttribute('data-mirrored')) return;
+    head.setAttribute('data-mirrored', '1');
+    var st = doc.createElement('style');
+    st.textContent = mirrorCss(doc);
+    doc.head.appendChild(st);
+    head.addEventListener('mouseenter', function () { setMirror(iframe, true); });
+    head.addEventListener('mouseleave', function () { setMirror(iframe, false); });
+  }
+  function wireAll() { wire(a); wire(b); }
+  a.addEventListener('load', wireAll);
+  b.addEventListener('load', wireAll);
+  wireAll();
+})();
+</script>
+</body>
+</html>

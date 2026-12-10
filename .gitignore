@@ -1,18 +1,10 @@
-# See https://help.github.com/ignore-files/ for more about ignoring files.
+# local screenshot output (make shots)
+/.preview/
 
-# compiled output
-/dist
-/tmp
-
-# dependencies
-/node_modules
-/bower_components
-
-# misc
-/.sass-cache
-/connect.lock
-/coverage/*
-/libpeerconnection.log
-npm-debug.log*
-testem.log
+# OS noise
 .DS_Store
+
+# personal job-search docs; this repo is public and they are not
+/Resume.rtf
+/Resume.md
+/CoverLetter.md
